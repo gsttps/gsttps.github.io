@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
-import { Github, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
+import { Github } from './BrandIcons'
 import type { Project } from '../data/projects'
 import { useI18n } from '../i18n/I18nContext'
 

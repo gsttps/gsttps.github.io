@@ -1,5 +1,7 @@
 import { motion } from 'motion/react'
-import { Mail, Github, Linkedin, MessageCircle, FileDown } from 'lucide-react'
+import { Mail, MessageCircle, FileDown } from 'lucide-react'
+import type { ComponentType } from 'react'
+import { Github, Linkedin } from './BrandIcons'
 import { useT } from '../i18n/I18nContext'
 import { SectionTitle } from './SectionTitle'
 
@@ -12,7 +14,7 @@ const CV_ENABLED = false
 const CV_URL = '/cv.pdf'
 
 interface ContactLink {
-  icon: typeof Mail
+  icon: ComponentType<{ size?: number; className?: string }>
   label: string
   href: string
   accent: 'cyan' | 'magenta'
