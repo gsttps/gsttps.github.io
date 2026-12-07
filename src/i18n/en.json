@@ -9,7 +9,6 @@
   },
   "hero": {
     "role": "Full Stack & AI Developer",
-    "tagline": "Applied AI · RAG & GraphRAG · React · Python · FastAPI",
     "ctaProjects": "View projects",
     "ctaContact": "Contact"
   },
@@ -17,7 +16,6 @@
     "title": "About me",
     "kicker": "// whoami",
     "p1": "I'm a Programmer Analyst focused on full-stack development and applied artificial intelligence. I design and build AI solutions integrated into production systems, as well as process automations — for institutional projects and my own clients.",
-    "p2": "I bring 6+ years of IT support and infrastructure experience, which gives me an end-to-end technical view: from the server and databases to the interface and the end-user experience. I'm currently studying Computer Engineering and keep an active interest in cybersecurity: penetration testing, network auditing and malware analysis.",
     "facts": {
       "location": "Santiago, Chile",
       "study": "Computer Engineering · INACAP",

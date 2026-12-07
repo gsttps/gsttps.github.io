@@ -9,7 +9,6 @@
   },
   "hero": {
     "role": "Desarrollador Full Stack & IA",
-    "tagline": "IA aplicada · RAG & GraphRAG · React · Python · FastAPI",
     "ctaProjects": "Ver proyectos",
     "ctaContact": "Contacto"
   },
@@ -17,7 +16,6 @@
     "title": "Sobre mí",
     "kicker": "// whoami",
     "p1": "Soy Analista Programador enfocado en desarrollo Full Stack e Inteligencia Artificial aplicada. Diseño e implemento soluciones de IA integradas en sistemas productivos y automatizaciones de procesos, tanto en proyectos institucionales como para clientes propios.",
-    "p2": "Vengo de más de 6 años en soporte e infraestructura TI, lo que me da una visión técnica de punta a punta: desde el servidor y las bases de datos hasta la interfaz y la experiencia del usuario final. Hoy curso Ingeniería en Informática y mantengo un interés activo en ciberseguridad: pentesting, auditoría de redes y análisis de malware.",
     "facts": {
       "location": "Santiago, Chile",
       "study": "Ing. en Informática · INACAP",

@@ -3,7 +3,7 @@
 //
 // Estructura:
 //   · Fondo — escena Three.js lazy-loaded (HeroScene) o fallback estático
-//   · Contenido — kicker, nombre con glitch, handle con cursor, tagline, CTAs
+//   · Contenido — kicker, nombre con glitch, handle con cursor, CTAs
 //   · Indicador de scroll — chevron animado (bounce Tailwind built-in)
 //
 // La escena 3D se habilita solo si:
@@ -111,15 +111,6 @@ export function Hero() {
           gsttps
           {/* El cursor se añade via ::after en Hero.module.css */}
           <span className={styles.cursor} />
-        </motion.p>
-
-        {/* Tagline bilingüe — se actualiza con el toggle ES/EN */}
-        <motion.p
-          {...fadeUp}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="mt-6 max-w-2xl text-base text-text-secondary sm:text-lg"
-        >
-          {t('hero.tagline')}
         </motion.p>
 
         {/* CTAs — scroll a las secciones principales */}

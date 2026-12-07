@@ -21,7 +21,7 @@ interface I18nValue {
   lang: Lang
   setLang: (lang: Lang) => void
   toggleLang: () => void
-  /** Resuelve una clave anidada por puntos, ej. t('hero.tagline'). */
+  /** Resuelve una clave anidada por puntos, ej. t('hero.role'). */
   t: (key: string) => string
   /** Diccionario completo del idioma activo (para datos como projects/skills). */
   dict: Dict

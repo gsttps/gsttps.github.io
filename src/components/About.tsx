@@ -42,7 +42,6 @@ export function About() {
           className="text-text-secondary space-y-5 text-base leading-relaxed sm:text-lg"
         >
           <p>{t('about.p1')}</p>
-          <p>{t('about.p2')}</p>
         </motion.div>
 
         <motion.ul
