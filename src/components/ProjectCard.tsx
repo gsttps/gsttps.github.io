@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Network, type LucideIcon } from 'lucide-react'
 import { Github } from './BrandIcons'
 import type { Project } from '../data/projects'
 import { useI18n } from '../i18n/I18nContext'
@@ -7,8 +7,8 @@ import { useI18n } from '../i18n/I18nContext'
 // Botón "Código" oculto de momento. Cambiar a true para volver a mostrarlo.
 const SHOW_CODE_LINK = false
 
-// slug del stack -> { clase devicon (opcional), etiqueta legible }
-const STACK_META: Record<string, { icon?: string; label: string }> = {
+// slug del stack -> { clase devicon o ícono lucide (opcionales), etiqueta legible }
+const STACK_META: Record<string, { icon?: string; lucide?: LucideIcon; label: string }> = {
   react: { icon: 'devicon-react-original colored', label: 'React' },
   typescript: { icon: 'devicon-typescript-plain colored', label: 'TypeScript' },
   javascript: { icon: 'devicon-javascript-plain colored', label: 'JavaScript' },
@@ -18,6 +18,8 @@ const STACK_META: Record<string, { icon?: string; label: string }> = {
   mongodb: { icon: 'devicon-mongodb-plain colored', label: 'MongoDB' },
   tailwindcss: { icon: 'devicon-tailwindcss-original colored', label: 'Tailwind' },
   vite: { icon: 'devicon-vitejs-plain colored', label: 'Vite' },
+  docker: { icon: 'devicon-docker-plain colored', label: 'Docker' },
+  graphrag: { lucide: Network, label: 'GraphRAG' },
   n8n: { label: 'n8n' },
   mcp: { label: 'MCP' },
   excel: { label: 'Excel' },
@@ -73,6 +75,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 className="font-mono flex items-center gap-1.5 rounded border border-neon-cyan/20 bg-bg-base/60 px-2 py-1 text-xs text-text-secondary"
               >
                 {meta?.icon && <i className={`${meta.icon} text-sm`} aria-hidden="true" />}
+                {meta?.lucide && <meta.lucide size={14} className="text-neon-cyan" aria-hidden="true" />}
                 {meta?.label ?? slug}
               </li>
             )

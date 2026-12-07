@@ -16,6 +16,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'mantenedor-tributario',
+    title: 'mantenedor-tributario',
+    description_es:
+      'Sistema para gestionar calificaciones tributarias de corredores de bolsa: cargas masivas con flujo de aprobación, autenticación de dos factores, aislamiento de datos entre corredores y bitácora de auditoría verificable. Incluye, como prueba de concepto, un asistente que recupera contexto desde un grafo de conocimiento citando sus fuentes.',
+    description_en:
+      'Tax classification management system for stockbrokers: bulk uploads with an approval workflow, two-factor authentication, data isolation between brokers and a verifiable audit log. Includes, as a proof of concept, an assistant that retrieves context from a knowledge graph and cites its sources.',
+    stack: ['react', 'typescript', 'fastapi', 'postgresql', 'mongodb', 'docker', 'graphrag'],
+  },
+  {
     id: 'automatizacion-cobranza',
     title: 'automatizacion-cobranza',
     description_es:
