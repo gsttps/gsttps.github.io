@@ -8,12 +8,22 @@ export interface Project {
   description_en: string
   /** Slugs de devicon para los badges de stack, ej. 'react', 'python'. */
   stack: string[]
-  github: string
+  /** Repositorio. Opcional: hay proyectos privados / de clientes. */
+  github?: string
   liveDemo?: string
   image?: string
 }
 
 export const projects: Project[] = [
+  {
+    id: 'automatizacion-cobranza',
+    title: 'automatizacion-cobranza',
+    description_es:
+      'Automatización de cobranza para un negocio. El dueño administra las cuentas de sus clientes vía MCP, conectado a un flujo de n8n que las registra y actualiza en Excel. En la fecha programada de cada mes, el sistema envía los cobros automáticamente por WhatsApp o correo electrónico.',
+    description_en:
+      'Billing automation for a small business. The owner manages client accounts through MCP, connected to an n8n workflow that records and updates them in Excel. On a scheduled date each month, the system automatically sends payment requests via WhatsApp or email.',
+    stack: ['n8n', 'mcp', 'excel', 'whatsapp', 'email'],
+  },
   {
     id: 'sistema-cafeteria',
     title: 'sistema-cafeteria',

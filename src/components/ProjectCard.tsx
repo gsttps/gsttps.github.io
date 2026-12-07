@@ -4,8 +4,11 @@ import { Github } from './BrandIcons'
 import type { Project } from '../data/projects'
 import { useI18n } from '../i18n/I18nContext'
 
-// slug del stack -> { clase devicon, etiqueta legible }
-const STACK_META: Record<string, { icon: string; label: string }> = {
+// Botón "Código" oculto de momento. Cambiar a true para volver a mostrarlo.
+const SHOW_CODE_LINK = false
+
+// slug del stack -> { clase devicon (opcional), etiqueta legible }
+const STACK_META: Record<string, { icon?: string; label: string }> = {
   react: { icon: 'devicon-react-original colored', label: 'React' },
   typescript: { icon: 'devicon-typescript-plain colored', label: 'TypeScript' },
   javascript: { icon: 'devicon-javascript-plain colored', label: 'JavaScript' },
@@ -15,11 +18,17 @@ const STACK_META: Record<string, { icon: string; label: string }> = {
   mongodb: { icon: 'devicon-mongodb-plain colored', label: 'MongoDB' },
   tailwindcss: { icon: 'devicon-tailwindcss-original colored', label: 'Tailwind' },
   vite: { icon: 'devicon-vitejs-plain colored', label: 'Vite' },
+  n8n: { label: 'n8n' },
+  mcp: { label: 'MCP' },
+  excel: { label: 'Excel' },
+  whatsapp: { label: 'WhatsApp' },
+  email: { label: 'Email' },
 }
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { lang, t } = useI18n()
   const description = lang === 'es' ? project.description_es : project.description_en
+  const showCode = SHOW_CODE_LINK && Boolean(project.github)
 
   return (
     <motion.article
@@ -70,27 +79,31 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           })}
         </ul>
 
-        {/* Links */}
-        <div className="mt-5 flex gap-4">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-secondary hover:text-neon-cyan flex items-center gap-1.5 text-sm transition-colors"
-          >
-            <Github size={16} /> {t('projects.viewCode')}
-          </a>
-          {project.liveDemo && (
-            <a
-              href={project.liveDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-secondary hover:text-neon-magenta flex items-center gap-1.5 text-sm transition-colors"
-            >
-              <ExternalLink size={16} /> {t('projects.liveDemo')}
-            </a>
-          )}
-        </div>
+        {/* Links (solo si hay alguno que mostrar) */}
+        {(showCode || project.liveDemo) && (
+          <div className="mt-5 flex gap-4">
+            {showCode && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-secondary hover:text-neon-cyan flex items-center gap-1.5 text-sm transition-colors"
+              >
+                <Github size={16} /> {t('projects.viewCode')}
+              </a>
+            )}
+            {project.liveDemo && (
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-secondary hover:text-neon-magenta flex items-center gap-1.5 text-sm transition-colors"
+              >
+                <ExternalLink size={16} /> {t('projects.liveDemo')}
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </motion.article>
   )
