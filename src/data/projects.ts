@@ -19,9 +19,9 @@ export const projects: Project[] = [
     id: 'automatizacion-cobranza',
     title: 'automatizacion-cobranza',
     description_es:
-      'Automatización de cobranza para un negocio. El dueño administra las cuentas de sus clientes vía MCP, conectado a un flujo de n8n que las registra y actualiza en Excel. En la fecha programada de cada mes, el sistema envía los cobros automáticamente por WhatsApp o correo electrónico.',
+      'Cobranza automatizada con n8n y MCP: el dueño registra y edita las cuentas de sus clientes en Excel desde su asistente de IA, y el sistema envía los cobros por WhatsApp o correo en la fecha de corte de cada mes.',
     description_en:
-      'Billing automation for a small business. The owner manages client accounts through MCP, connected to an n8n workflow that records and updates them in Excel. On a scheduled date each month, the system automatically sends payment requests via WhatsApp or email.',
+      'Automated billing with n8n and MCP: the business owner records and edits client accounts in Excel from their AI assistant, and the system sends payment requests via WhatsApp or email on each month’s billing date.',
     stack: ['n8n', 'mcp', 'excel', 'whatsapp', 'email'],
   },
   {
