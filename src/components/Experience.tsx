@@ -54,7 +54,7 @@ function JobItem({ job, index }: { job: Job; index: number }) {
         <header className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div>
             <h3 className="text-text-primary text-lg font-semibold">{role}</h3>
-            <p className="font-mono text-neon-cyan/80 mt-1 text-sm">{company}</p>
+            {company && <p className="font-mono text-neon-cyan/80 mt-1 text-sm">{company}</p>}
           </div>
 
           <div className="flex items-center gap-2">

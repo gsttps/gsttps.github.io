@@ -7,6 +7,7 @@ export interface Job {
   id: string
   role_es: string
   role_en: string
+  /** Puede quedar vacío ('') para no mostrar empresa. */
   company_es: string
   /** Si se omite, se usa `company_es` en ambos idiomas. */
   company_en?: string
@@ -22,11 +23,10 @@ export interface Job {
 
 export const jobs: Job[] = [
   {
-    id: 'politropia',
+    id: 'ia-soluciones',
     role_es: 'Desarrollador de Soluciones de IA',
     role_en: 'AI Solutions Developer',
-    company_es: 'Politropia · práctica profesional',
-    company_en: 'Politropia · internship',
+    company_es: '',
     period_es: 'Sep 2026 — actualidad',
     period_en: 'Sep 2026 — present',
     current: true,
