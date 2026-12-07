@@ -88,7 +88,7 @@ export function Hero() {
         <motion.p
           {...fadeUp}
           transition={{ delay: 0.1, duration: 0.6 }}
-          className="mb-4 font-mono text-sm uppercase tracking-[0.3em] text-neon-cyan/80"
+          className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-neon-cyan/80 sm:text-sm sm:tracking-[0.3em]"
         >
           {t('hero.role')}
         </motion.p>

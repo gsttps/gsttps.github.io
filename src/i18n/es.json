@@ -1,27 +1,51 @@
 {
   "nav": {
     "about": "Sobre mí",
+    "experience": "Experiencia",
     "projects": "Proyectos",
-    "skills": "Skills",
+    "skills": "Stack",
+    "education": "Formación",
     "contact": "Contacto"
   },
   "hero": {
-    "role": "Developer",
-    "tagline": "React · TypeScript · Python · Ciberseguridad",
+    "role": "Desarrollador Full Stack & IA",
+    "tagline": "IA aplicada · RAG & GraphRAG · React · Python · FastAPI",
     "ctaProjects": "Ver proyectos",
     "ctaContact": "Contacto"
   },
   "about": {
     "title": "Sobre mí",
     "kicker": "// whoami",
-    "p1": " ",
-    "p2": "Hoy mi foco está en el desarrollo full-stack — React, TypeScript y FastAPI — combinado con un interés activo en ciberseguridad: pentesting, auditoría de redes y análisis de malware.",
+    "p1": "Soy Analista Programador enfocado en desarrollo Full Stack e Inteligencia Artificial aplicada. Diseño e implemento soluciones de IA integradas en sistemas productivos y automatizaciones de procesos, tanto en proyectos institucionales como para clientes propios.",
+    "p2": "Vengo de más de 6 años en soporte e infraestructura TI, lo que me da una visión técnica de punta a punta: desde el servidor y las bases de datos hasta la interfaz y la experiencia del usuario final. Hoy curso Ingeniería en Informática y mantengo un interés activo en ciberseguridad: pentesting, auditoría de redes y análisis de malware.",
     "facts": {
-      "location": "Santiago",
-      "study": "Estudiante",
-      "focus": "React · TypeScript · FastAPI",
+      "location": "Santiago, Chile",
+      "study": "Ing. en Informática · INACAP",
+      "focus": "Full Stack · IA aplicada",
+      "experience": "+6 años en TI",
       "security": "Ciberseguridad"
+    },
+    "approach": {
+      "kicker": "// enfoque",
+      "title": "Cómo trabajo",
+      "ai": {
+        "title": "IA aplicada",
+        "desc": "Integro LLMs en sistemas reales: pipelines RAG y GraphRAG, agentes, herramientas conectadas vía MCP y flujos automatizados con n8n."
+      },
+      "fullstack": {
+        "title": "Full Stack",
+        "desc": "Sistemas a medida de principio a fin: APIs con Python y FastAPI, interfaces con React y TypeScript, pensadas para el usuario final."
+      },
+      "infra": {
+        "title": "Infraestructura",
+        "desc": "Linux, Docker, servidores web y nube. Entiendo el sistema completo: desde el servidor y las bases de datos hasta la interfaz."
+      }
     }
+  },
+  "experience": {
+    "title": "Experiencia",
+    "kicker": "// tail -f career.log",
+    "current": "activo"
   },
   "projects": {
     "title": "Proyectos",
@@ -32,16 +56,27 @@
     "soonDesc": "Estoy construyendo nuevos proyectos según mi roadmap. Vuelve pronto para ver las próximas entregas."
   },
   "skills": {
-    "title": "Skills",
-    "kicker": "// cat skills.txt",
-    "securityNote": "Diferenciador / plus",
+    "title": "Stack tecnológico",
+    "kicker": "// cat stack.txt",
+    "notes": {
+      "focus": "Foco principal",
+      "plus": "Diferenciador / plus"
+    },
     "categories": {
+      "ai": "IA aplicada",
       "frontend": "Frontend",
       "backend": "Backend",
       "databases": "Bases de datos",
-      "tools": "Herramientas / OS",
+      "infra": "Infraestructura / DevOps",
       "security": "Ciberseguridad"
     }
+  },
+  "education": {
+    "title": "Formación",
+    "kicker": "// ls ~/certs",
+    "academic": "Formación académica",
+    "certifications": "Cursos y certificaciones",
+    "current": "en curso"
   },
   "contact": {
     "title": "Contacto",
@@ -58,6 +93,8 @@
   },
   "a11y": {
     "toggleLang": "Cambiar idioma",
-    "skipIntro": "Saltar intro"
+    "skipIntro": "Saltar intro",
+    "scrollTop": "Subir al inicio",
+    "scrollBottom": "Bajar al final"
   }
 }

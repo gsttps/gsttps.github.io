@@ -5,8 +5,10 @@ import { useI18n } from '../i18n/I18nContext'
 
 const SECTIONS = [
   { id: 'sobre-mi', key: 'nav.about' },
+  { id: 'experiencia', key: 'nav.experience' },
   { id: 'proyectos', key: 'nav.projects' },
   { id: 'skills', key: 'nav.skills' },
+  { id: 'formacion', key: 'nav.education' },
   { id: 'contacto', key: 'nav.contact' },
 ] as const
 
@@ -44,7 +46,7 @@ export function Navbar() {
         </button>
 
         {/* Links desktop */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
           {SECTIONS.map((s) => (
             <button
               key={s.id}

@@ -1,7 +1,7 @@
 # Portfolio — Gonzalo Steppes (`gsttps`)
 
 Portfolio personal con identidad **cyberpunk / hacker**, bilingüe (ES/EN), single-page.
-Frontend Developer · React · TypeScript · Ciberseguridad.
+Desarrollador Full Stack & IA · RAG / GraphRAG · React · Python · FastAPI · Ciberseguridad.
 
 ## Stack
 
@@ -25,8 +25,8 @@ npm run preview  # sirve el build
 
 ```
 src/
-  components/   UI: BootIntro, Navbar, Hero, HeroScene, About, Projects, Skills, Contact, Footer…
-  data/         projects.ts · skills.ts   (contenido data-driven, fácil de extender)
+  components/   UI: BootIntro, Navbar, Hero, HeroScene, About, Experience, Projects, Skills, Education, Contact, Footer…
+  data/         projects.ts · skills.ts · experience.ts · education.ts   (contenido data-driven)
   i18n/         I18nContext.tsx + es.json / en.json
   hooks/        useReducedMotion · useTypewriter
   index.css     design tokens + efectos (glitch, scanlines, glow)
@@ -34,6 +34,7 @@ src/
 
 Para **agregar un proyecto**: añade un objeto a `src/data/projects.ts`.
 Para **agregar/editar skills**: edita `src/data/skills.ts`.
+Para **experiencia / formación / certificaciones**: `src/data/experience.ts` y `src/data/education.ts`.
 Para **editar textos**: `src/i18n/es.json` y `src/i18n/en.json`.
 
 ## Accesibilidad / performance

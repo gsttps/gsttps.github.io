@@ -19,13 +19,38 @@ export interface Skill {
 
 export interface SkillCategory {
   /** Clave de i18n: skills.categories.<id> */
-  id: 'frontend' | 'backend' | 'databases' | 'tools' | 'security'
-  /** Acento visual: las skills de seguridad usan magenta como "plus". */
+  id: 'ai' | 'frontend' | 'backend' | 'databases' | 'infra' | 'security'
+  /** Acento visual: cyan por defecto, magenta para seguridad (el "plus"). */
   accent: 'cyan' | 'magenta'
+  /** Si está definido, la card ocupa el ancho completo y muestra la
+      etiqueta skills.notes.<note> (ej. "Foco principal"). */
+  note?: 'focus' | 'plus'
   skills: Skill[]
 }
 
 export const skillCategories: SkillCategory[] = [
+  {
+    id: 'ai',
+    accent: 'cyan',
+    note: 'focus',
+    skills: [
+      { name: 'RAG', icon: 'lucide:file-search' },
+      { name: 'GraphRAG', icon: 'lucide:network' },
+      { name: 'MCP', icon: 'lucide:plug' },
+      {
+        name: 'Integración de LLMs',
+        name_en: 'LLM integration',
+        icon: 'lucide:brain-circuit',
+      },
+      {
+        name: 'Fine-tuning de modelos locales',
+        name_en: 'Local model fine-tuning',
+        icon: 'lucide:cpu',
+      },
+      { name: 'Agentes IA', name_en: 'AI agents', icon: 'lucide:bot' },
+      { name: 'n8n', icon: 'lucide:workflow' },
+    ],
+  },
   {
     id: 'frontend',
     accent: 'cyan',
@@ -43,8 +68,10 @@ export const skillCategories: SkillCategory[] = [
     id: 'backend',
     accent: 'cyan',
     skills: [
-      { name: 'FastAPI', icon: 'devicon-fastapi-plain' },
       { name: 'Python', icon: 'devicon-python-plain' },
+      { name: 'FastAPI', icon: 'devicon-fastapi-plain' },
+      { name: 'APIs REST', name_en: 'REST APIs', icon: 'lucide:braces' },
+      { name: 'SQL', icon: 'lucide:database' },
     ],
   },
   {
@@ -52,31 +79,45 @@ export const skillCategories: SkillCategory[] = [
     accent: 'cyan',
     skills: [
       { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
+      { name: 'Neo4j', icon: 'devicon-neo4j-plain' },
+      { name: 'Redis', icon: 'devicon-redis-plain' },
       { name: 'MongoDB', icon: 'devicon-mongodb-plain' },
       { name: 'Oracle SQL', icon: 'devicon-oracle-original' },
     ],
   },
   {
-    id: 'tools',
+    id: 'infra',
     accent: 'cyan',
     skills: [
-      { name: 'Git', icon: 'devicon-git-plain' },
       { name: 'Linux (Arch)', icon: 'devicon-archlinux-plain' },
-      // { name: 'Niri', icon: null },
+      { name: 'Docker', icon: 'devicon-docker-plain' },
+      { name: 'Nginx', icon: 'devicon-nginx-original' },
+      { name: 'Apache', icon: 'devicon-apache-plain' },
+      { name: 'Caddy', icon: 'lucide:server' },
+      { name: 'Windows Server', icon: 'devicon-windows11-original' },
+      { name: 'AWS', icon: 'devicon-amazonwebservices-plain-wordmark' },
+      { name: 'Azure', icon: 'devicon-azure-plain' },
+      { name: 'Git', icon: 'devicon-git-plain' },
       { name: 'GitHub', icon: 'devicon-github-original' },
     ],
   },
   {
     id: 'security',
     accent: 'magenta',
+    note: 'plus',
     skills: [
-      { name: 'Bash', icon: 'devicon-bash-plain' },
-      { name: 'Python', icon: 'devicon-python-plain' },
+      {
+        name: 'Análisis de vulnerabilidades en Linux',
+        name_en: 'Linux vulnerability analysis',
+        icon: 'lucide:scan-search',
+      },
       {
         name: 'Herramientas de seguridad ofensiva',
         name_en: 'Offensive security tools',
         icon: 'lucide:crosshair',
       },
+      { name: 'Bash', icon: 'devicon-bash-plain' },
+      { name: 'Python', icon: 'devicon-python-plain' },
       { name: 'Google Cybersecurity Certificate', icon: 'devicon-google-plain' },
     ],
   },

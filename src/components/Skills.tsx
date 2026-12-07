@@ -1,5 +1,22 @@
 import { motion } from 'motion/react'
-import { ShieldCheck, Cpu, Crosshair, type LucideIcon } from 'lucide-react'
+import {
+  ShieldCheck,
+  Crosshair,
+  BrainCircuit,
+  Monitor,
+  Server,
+  Database,
+  Container,
+  FileSearch,
+  Network,
+  Plug,
+  Cpu,
+  Bot,
+  Workflow,
+  Braces,
+  ScanSearch,
+  type LucideIcon,
+} from 'lucide-react'
 import { skillCategories, type SkillCategory } from '../data/skills'
 import { useI18n } from '../i18n/I18nContext'
 import { SectionTitle } from './SectionTitle'
@@ -8,19 +25,42 @@ import { SectionTitle } from './SectionTitle'
 // Para añadir uno nuevo: impórtalo arriba y agrégalo aquí con su clave.
 const LUCIDE_MAP: Record<string, LucideIcon> = {
   crosshair: Crosshair,
+  'file-search': FileSearch,
+  network: Network,
+  plug: Plug,
+  'brain-circuit': BrainCircuit,
+  cpu: Cpu,
+  bot: Bot,
+  workflow: Workflow,
+  braces: Braces,
+  database: Database,
+  server: Server,
+  'scan-search': ScanSearch,
+}
+
+// Ícono del encabezado de cada categoría.
+const CATEGORY_ICON: Record<SkillCategory['id'], LucideIcon> = {
+  ai: BrainCircuit,
+  frontend: Monitor,
+  backend: Server,
+  databases: Database,
+  infra: Container,
+  security: ShieldCheck,
 }
 
 export function Skills() {
   const { t } = useI18n()
 
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-      <SectionTitle kicker={t('skills.kicker')} title={t('skills.title')} />
+    <section id="skills" className="bg-bg-elevated/30 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionTitle kicker={t('skills.kicker')} title={t('skills.title')} />
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {skillCategories.map((category, i) => (
-          <CategoryCard key={category.id} category={category} index={i} />
-        ))}
+        <div className="grid gap-6 md:grid-cols-2">
+          {skillCategories.map((category, i) => (
+            <CategoryCard key={category.id} category={category} index={i} />
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -29,6 +69,7 @@ export function Skills() {
 function CategoryCard({ category, index }: { category: SkillCategory; index: number }) {
   const { t, lang } = useI18n()
   const isSecurity = category.accent === 'magenta'
+  const HeaderIcon = CATEGORY_ICON[category.id]
 
   return (
     <motion.div
@@ -36,22 +77,28 @@ function CategoryCard({ category, index }: { category: SkillCategory; index: num
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className={`${
-        isSecurity ? 'neon-border-magenta md:col-span-2' : 'neon-border-cyan'
+      className={`${isSecurity ? 'neon-border-magenta' : 'neon-border-cyan'} ${
+        category.note ? 'md:col-span-2' : ''
       } rounded-lg bg-bg-elevated/60 p-6`}
     >
-      <div className="mb-5 flex items-center justify-between gap-2">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <h3
           className={`font-display flex items-center gap-2 text-lg font-semibold ${
             isSecurity ? 'text-neon-magenta' : 'text-text-primary'
           }`}
         >
-          {isSecurity ? <ShieldCheck size={20} /> : <Cpu size={20} />}
+          <HeaderIcon size={20} className={isSecurity ? '' : 'text-neon-cyan'} />
           {t(`skills.categories.${category.id}`)}
         </h3>
-        {isSecurity && (
-          <span className="font-mono rounded-full border border-neon-magenta/50 px-3 py-1 text-[10px] tracking-widest text-neon-magenta uppercase">
-            {t('skills.securityNote')}
+        {category.note && (
+          <span
+            className={`font-mono rounded-full border px-3 py-1 text-[10px] tracking-widest uppercase ${
+              isSecurity
+                ? 'border-neon-magenta/50 text-neon-magenta'
+                : 'border-neon-cyan/50 text-neon-cyan'
+            }`}
+          >
+            {t(`skills.notes.${category.note}`)}
           </span>
         )}
       </div>

@@ -9,7 +9,7 @@ export function Projects() {
   const t = useT()
 
   return (
-    <section id="proyectos" className="bg-bg-elevated/30 py-24 sm:py-32">
+    <section id="proyectos" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle kicker={t('projects.kicker')} title={t('projects.title')} />
 
