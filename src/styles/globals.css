@@ -42,7 +42,7 @@
 
   /* ── Tipografías (cargadas en index.html vía Google Fonts) ── */
   --font-display: 'Orbitron', sans-serif;       /* headings con carácter cyberpunk  */
-  --font-body:    'Inter', sans-serif;           /* cuerpo — máxima legibilidad      */
+  --font-body:    'IBM Plex Sans', sans-serif;   /* cuerpo — legible, con tono técnico */
   --font-mono:    'JetBrains Mono', monospace;  /* terminal, código, badges de stack */
 
   /* ── Sombras / glows neón ────────────────────── */
@@ -155,6 +155,16 @@
     border-color: var(--color-neon-magenta);
     box-shadow: var(--shadow-glow-magenta);
     transform: translateY(-3px);
+  }
+
+  /* ── Panel estático ─────────────────────────────────────────
+     Para contenedores que NO son clicables (cards de texto,
+     timeline, stack). Borde fino y neutro: el glow neón se
+     reserva para lo interactivo, así no compite todo a la vez. */
+  .panel {
+    border: 1px solid color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+    background: color-mix(in srgb, var(--color-bg-elevated) 55%, transparent);
+    border-radius: 6px;
   }
 
   /* ── Text-shadow de glow ────────────────────────────────────

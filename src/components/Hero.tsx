@@ -119,16 +119,16 @@ export function Hero() {
           transition={{ delay: 0.8, duration: 0.6 }}
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
-          {/* neon-border-cyan / magenta: utility global (globals.css) */}
+          {/* Jerarquía clara: acción principal rellena, secundaria fantasma */}
           <button
             onClick={() => scrollTo('proyectos')}
-            className="neon-border-cyan rounded-md bg-bg-elevated/60 px-6 py-3 font-display text-sm uppercase tracking-wider text-text-primary backdrop-blur-sm"
+            className="rounded-md bg-neon-cyan px-6 py-3 font-mono text-sm font-medium text-bg-base transition-shadow duration-300 hover:shadow-glow-cyan"
           >
             {t('hero.ctaProjects')}
           </button>
           <button
             onClick={() => scrollTo('contacto')}
-            className="neon-border-magenta rounded-md bg-bg-elevated/60 px-6 py-3 font-display text-sm uppercase tracking-wider text-text-primary backdrop-blur-sm"
+            className="rounded-md border border-text-primary/20 bg-bg-base/40 px-6 py-3 font-mono text-sm text-text-primary backdrop-blur-sm transition-colors duration-300 hover:border-neon-magenta hover:text-neon-magenta"
           >
             {t('hero.ctaContact')}
           </button>

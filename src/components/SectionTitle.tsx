@@ -24,7 +24,6 @@ export function SectionTitle({ kicker, title }: SectionTitleProps) {
         {title}
         <span className="text-neon-magenta">.</span>
       </h2>
-      <div className="mt-4 h-px w-24 bg-gradient-to-r from-neon-cyan to-transparent" />
     </motion.div>
   )
 }

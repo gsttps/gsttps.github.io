@@ -3,10 +3,8 @@ import {
   ShieldCheck,
   Crosshair,
   BrainCircuit,
-  Monitor,
   Server,
   Database,
-  Container,
   FileSearch,
   Network,
   Plug,
@@ -38,25 +36,15 @@ const LUCIDE_MAP: Record<string, LucideIcon> = {
   'scan-search': ScanSearch,
 }
 
-// Ícono del encabezado de cada categoría.
-const CATEGORY_ICON: Record<SkillCategory['id'], LucideIcon> = {
-  ai: BrainCircuit,
-  frontend: Monitor,
-  backend: Server,
-  databases: Database,
-  infra: Container,
-  security: ShieldCheck,
-}
-
 export function Skills() {
   const { t } = useI18n()
 
   return (
     <section id="skills" className="bg-bg-elevated/30 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-5xl px-6">
         <SectionTitle kicker={t('skills.kicker')} title={t('skills.title')} />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {skillCategories.map((category, i) => (
             <CategoryCard key={category.id} category={category} index={i} />
           ))}
@@ -69,41 +57,29 @@ export function Skills() {
 function CategoryCard({ category, index }: { category: SkillCategory; index: number }) {
   const { t, lang } = useI18n()
   const isSecurity = category.accent === 'magenta'
-  const HeaderIcon = CATEGORY_ICON[category.id]
+  const accent = isSecurity ? 'text-neon-magenta' : 'text-neon-cyan'
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className={`${isSecurity ? 'neon-border-magenta' : 'neon-border-cyan'} ${
-        category.note ? 'md:col-span-2' : ''
-      } rounded-lg bg-bg-elevated/60 p-6`}
+      transition={{ duration: 0.5, delay: index * 0.05 }}
+      className={`panel p-6 ${category.note ? 'md:col-span-2' : ''}`}
     >
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <h3
-          className={`font-display flex items-center gap-2 text-lg font-semibold ${
-            isSecurity ? 'text-neon-magenta' : 'text-text-primary'
-          }`}
-        >
-          <HeaderIcon size={20} className={isSecurity ? '' : 'text-neon-cyan'} />
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-mono text-text-primary text-xs font-medium tracking-[0.2em] uppercase">
           {t(`skills.categories.${category.id}`)}
         </h3>
         {category.note && (
-          <span
-            className={`font-mono rounded-full border px-3 py-1 text-[10px] tracking-widest uppercase ${
-              isSecurity
-                ? 'border-neon-magenta/50 text-neon-magenta'
-                : 'border-neon-cyan/50 text-neon-cyan'
-            }`}
-          >
+          <span className={`font-mono text-[11px] ${accent}`}>
+            {'// '}
             {t(`skills.notes.${category.note}`)}
           </span>
         )}
       </div>
 
-      <ul className="flex flex-wrap gap-3">
+      <ul className="flex flex-wrap gap-2">
         {category.skills.map((skill) => {
           // Nombre según idioma (name_en solo si está definido)
           const label = lang === 'en' && skill.name_en ? skill.name_en : skill.name
@@ -113,28 +89,29 @@ function CategoryCard({ category, index }: { category: SkillCategory; index: num
             ? skill.icon.slice('lucide:'.length)
             : null
           const LucideGlyph = lucideKey ? LUCIDE_MAP[lucideKey] : null
-          const accentColor = isSecurity ? 'text-neon-magenta' : 'text-neon-cyan'
 
           return (
             <li
               key={skill.name}
-              className={`flex items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${
-                isSecurity
-                  ? 'border-neon-magenta/25 text-text-primary hover:border-neon-magenta'
-                  : 'border-neon-cyan/20 text-text-primary hover:border-neon-cyan'
-              } bg-bg-base/50`}
+              className={`group flex items-center gap-2 rounded border border-text-primary/[0.08] bg-bg-base/40 px-2.5 py-1.5 text-sm text-text-primary/90 transition-colors ${
+                isSecurity ? 'hover:border-neon-magenta/50' : 'hover:border-neon-cyan/50'
+              }`}
             >
-              {LucideGlyph ? (
-                // Ícono lucide (ej. herramientas de seguridad ofensiva → crosshair)
-                <LucideGlyph size={16} className={accentColor} />
-              ) : skill.icon ? (
-                // Ícono devicon coloreado (CDN)
-                <i className={`${skill.icon} colored text-xl`} aria-hidden="true" />
-              ) : (
-                // Fallback genérico
-                <ShieldCheck size={16} className={accentColor} />
-              )}
-              <span className="font-mono">{label}</span>
+              {/* Íconos monocromos: se tiñen del acento solo al pasar el cursor */}
+              <span
+                className={`text-text-secondary flex shrink-0 transition-colors ${
+                  isSecurity ? 'group-hover:text-neon-magenta' : 'group-hover:text-neon-cyan'
+                }`}
+              >
+                {LucideGlyph ? (
+                  <LucideGlyph size={15} />
+                ) : skill.icon ? (
+                  <i className={`${skill.icon} text-base`} aria-hidden="true" />
+                ) : (
+                  <ShieldCheck size={15} />
+                )}
+              </span>
+              <span className="font-mono text-[13px]">{label}</span>
             </li>
           )
         })}

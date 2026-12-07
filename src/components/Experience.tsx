@@ -1,5 +1,4 @@
 import { motion } from 'motion/react'
-import { Briefcase } from 'lucide-react'
 import { jobs, type Job } from '../data/experience'
 import { useI18n } from '../i18n/I18nContext'
 import { SectionTitle } from './SectionTitle'
@@ -51,19 +50,16 @@ function JobItem({ job, index }: { job: Job; index: number }) {
         }`}
       />
 
-      <article className="neon-border-cyan rounded-lg bg-bg-elevated/60 p-5 sm:p-6">
+      <article className="panel p-5 sm:p-6">
         <header className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div>
-            <h3 className="font-display text-text-primary flex items-center gap-2 text-lg font-semibold">
-              <Briefcase size={18} className="text-neon-cyan shrink-0" />
-              {role}
-            </h3>
+            <h3 className="text-text-primary text-lg font-semibold">{role}</h3>
             <p className="font-mono text-neon-cyan/80 mt-1 text-sm">{company}</p>
           </div>
 
           <div className="flex items-center gap-2">
             {job.current && (
-              <span className="font-mono flex items-center gap-1.5 rounded-full border border-neon-magenta/50 px-2.5 py-0.5 text-[10px] tracking-widest text-neon-magenta uppercase">
+              <span className="font-mono flex items-center gap-1.5 text-[11px] tracking-widest text-neon-magenta uppercase">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-neon-magenta" />
                 {t('experience.current')}
               </span>
@@ -74,23 +70,18 @@ function JobItem({ job, index }: { job: Job; index: number }) {
           </div>
         </header>
 
-        <ul className="text-text-secondary space-y-2 text-sm leading-relaxed">
+        <ul className="text-text-secondary space-y-2 text-[15px] leading-relaxed">
           {bullets.map((b) => (
-            <li key={b} className="flex gap-2">
-              <span className="font-mono text-neon-magenta shrink-0">{'>'}</span>
+            <li key={b} className="flex gap-2.5">
+              <span className="font-mono text-neon-magenta/70 shrink-0">{'>'}</span>
               <span>{b}</span>
             </li>
           ))}
         </ul>
 
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <ul className="font-mono text-text-secondary mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-text-primary/[0.07] pt-4 text-xs">
           {job.tags.map((tag) => (
-            <li
-              key={tag}
-              className="font-mono rounded border border-neon-cyan/20 bg-bg-base/50 px-2 py-0.5 text-xs text-text-primary"
-            >
-              {tag}
-            </li>
+            <li key={tag}>{tag}</li>
           ))}
         </ul>
       </article>

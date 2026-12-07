@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { Mail, MessageCircle, FileDown } from 'lucide-react'
+import { Mail, MessageCircle, FileDown, ArrowUpRight } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { Github, Linkedin } from './BrandIcons'
 import { useT } from '../i18n/I18nContext'
@@ -16,6 +16,8 @@ const CV_URL = '/cv.pdf'
 interface ContactLink {
   icon: ComponentType<{ size?: number; className?: string }>
   label: string
+  /** Dato visible (correo, usuario…): más útil que solo el nombre del canal. */
+  value: string
   href: string
   accent: 'cyan' | 'magenta'
 }
@@ -27,24 +29,28 @@ export function Contact() {
     {
       icon: Mail,
       label: t('contact.email'),
+      value: 'steppesgonzalo@gmail.com',
       href: 'mailto:steppesgonzalo@gmail.com',
       accent: 'cyan',
     },
     {
       icon: Github,
       label: t('contact.github'),
+      value: 'github.com/gsttps',
       href: 'https://github.com/gsttps',
       accent: 'cyan',
     },
     {
       icon: Linkedin,
       label: t('contact.linkedin'),
+      value: 'in/gonzalo-steppes',
       href: 'https://www.linkedin.com/in/gonzalo-steppes-10759529b/',
       accent: 'cyan',
     },
     {
       icon: MessageCircle,
       label: t('contact.whatsapp'),
+      value: t('contact.whatsappValue'),
       href: `https://wa.me/${WHATSAPP_NUMBER}`,
       accent: 'magenta',
     },
@@ -56,7 +62,7 @@ export function Contact() {
         <SectionTitle kicker={t('contact.kicker')} title={t('contact.title')} />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {links.map(({ icon: Icon, label, href, accent }, i) => (
+          {links.map(({ icon: Icon, label, value, href, accent }, i) => (
             <motion.a
               key={label}
               href={href}
@@ -68,15 +74,24 @@ export function Contact() {
               transition={{ duration: 0.4, delay: i * 0.08 }}
               className={`${
                 accent === 'magenta' ? 'neon-border-magenta' : 'neon-border-cyan'
-              } group flex items-center gap-4 rounded-lg bg-bg-elevated/60 px-5 py-4`}
+              } group flex items-center gap-4 rounded-md bg-bg-elevated/60 px-5 py-4`}
             >
               <Icon
-                className={
+                className={`shrink-0 ${
                   accent === 'magenta' ? 'text-neon-magenta' : 'text-neon-cyan'
-                }
-                size={24}
+                }`}
+                size={20}
               />
-              <span className="font-mono text-text-primary">{label}</span>
+              <span className="min-w-0 flex-1">
+                <span className="font-mono text-text-secondary block text-[11px] tracking-widest uppercase">
+                  {label}
+                </span>
+                <span className="text-text-primary block truncate">{value}</span>
+              </span>
+              <ArrowUpRight
+                size={18}
+                className="text-text-secondary shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-primary"
+              />
             </motion.a>
           ))}
         </div>

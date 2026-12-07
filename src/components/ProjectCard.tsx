@@ -8,17 +8,18 @@ import { useI18n } from '../i18n/I18nContext'
 const SHOW_CODE_LINK = false
 
 // slug del stack -> { clase devicon o ícono lucide (opcionales), etiqueta legible }
+// Los íconos van monocromos (sin `colored`) para que el stack no compita con el texto.
 const STACK_META: Record<string, { icon?: string; lucide?: LucideIcon; label: string }> = {
-  react: { icon: 'devicon-react-original colored', label: 'React' },
-  typescript: { icon: 'devicon-typescript-plain colored', label: 'TypeScript' },
-  javascript: { icon: 'devicon-javascript-plain colored', label: 'JavaScript' },
-  fastapi: { icon: 'devicon-fastapi-plain colored', label: 'FastAPI' },
-  python: { icon: 'devicon-python-plain colored', label: 'Python' },
-  postgresql: { icon: 'devicon-postgresql-plain colored', label: 'PostgreSQL' },
-  mongodb: { icon: 'devicon-mongodb-plain colored', label: 'MongoDB' },
-  tailwindcss: { icon: 'devicon-tailwindcss-original colored', label: 'Tailwind' },
-  vite: { icon: 'devicon-vitejs-plain colored', label: 'Vite' },
-  docker: { icon: 'devicon-docker-plain colored', label: 'Docker' },
+  react: { icon: 'devicon-react-original', label: 'React' },
+  typescript: { icon: 'devicon-typescript-plain', label: 'TypeScript' },
+  javascript: { icon: 'devicon-javascript-plain', label: 'JavaScript' },
+  fastapi: { icon: 'devicon-fastapi-plain', label: 'FastAPI' },
+  python: { icon: 'devicon-python-plain', label: 'Python' },
+  postgresql: { icon: 'devicon-postgresql-plain', label: 'PostgreSQL' },
+  mongodb: { icon: 'devicon-mongodb-plain', label: 'MongoDB' },
+  tailwindcss: { icon: 'devicon-tailwindcss-original', label: 'Tailwind' },
+  vite: { icon: 'devicon-vitejs-plain', label: 'Vite' },
+  docker: { icon: 'devicon-docker-plain', label: 'Docker' },
   graphrag: { lucide: Network, label: 'GraphRAG' },
   n8n: { label: 'n8n' },
   mcp: { label: 'MCP' },
@@ -34,48 +35,37 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="neon-border-cyan group flex flex-col overflow-hidden rounded-lg bg-bg-elevated/60"
+      transition={{ duration: 0.5, delay: index * 0.08 }}
+      className="panel flex flex-col overflow-hidden"
     >
-      {/* Imagen / placeholder */}
-      <div className="relative h-44 overflow-hidden border-b border-neon-cyan/15">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={project.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="cyber-grid flex h-full w-full items-center justify-center bg-bg-base">
-            <span className="font-mono text-neon-cyan/40 text-4xl">{'</>'}</span>
-          </div>
-        )}
-      </div>
+      {/* Solo se muestra imagen si existe: nada de placeholders vacíos */}
+      {project.image && (
+        <div className="h-48 overflow-hidden border-b border-text-primary/[0.07]">
+          <img src={project.image} alt={project.title} className="h-full w-full object-cover" />
+        </div>
+      )}
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-mono text-text-primary text-lg font-semibold">
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-mono text-text-primary text-base font-medium">
           <span className="text-neon-magenta">~/</span>
           {project.title}
         </h3>
 
-        <p className="text-text-secondary mt-3 flex-1 text-sm leading-relaxed">
+        <p className="text-text-secondary mt-3 flex-1 text-[15px] leading-relaxed">
           {description}
         </p>
 
-        {/* Badges de stack */}
-        <ul className="mt-5 flex flex-wrap gap-2">
+        {/* Stack */}
+        <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-text-primary/[0.07] pt-4">
           {project.stack.map((slug) => {
             const meta = STACK_META[slug]
             return (
-              <li
-                key={slug}
-                className="font-mono flex items-center gap-1.5 rounded border border-neon-cyan/20 bg-bg-base/60 px-2 py-1 text-xs text-text-secondary"
-              >
+              <li key={slug} className="font-mono text-text-secondary flex items-center gap-1.5 text-xs">
                 {meta?.icon && <i className={`${meta.icon} text-sm`} aria-hidden="true" />}
-                {meta?.lucide && <meta.lucide size={14} className="text-neon-cyan" aria-hidden="true" />}
+                {meta?.lucide && <meta.lucide size={13} aria-hidden="true" />}
                 {meta?.label ?? slug}
               </li>
             )

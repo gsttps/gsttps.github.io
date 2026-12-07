@@ -23,6 +23,13 @@
       "experience": "+6 años en TI",
       "security": "Ciberseguridad"
     },
+    "terminal": {
+      "location": "ubicación",
+      "study": "estudios",
+      "focus": "foco",
+      "experience": "trayectoria",
+      "security": "plus"
+    },
     "approach": {
       "kicker": "// enfoque",
       "title": "Cómo trabajo",
@@ -50,8 +57,7 @@
     "kicker": "// ls ./projects",
     "viewCode": "Código",
     "liveDemo": "Demo",
-    "soonTitle": "Más proyectos en camino",
-    "soonDesc": "Estoy construyendo nuevos proyectos según mi roadmap. Vuelve pronto para ver las próximas entregas."
+    "soon": "más proyectos en camino"
   },
   "skills": {
     "title": "Stack tecnológico",
@@ -83,6 +89,7 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "whatsapp": "WhatsApp",
+    "whatsappValue": "Mensaje directo",
     "cv": "Descargar CV"
   },
   "footer": {

@@ -23,6 +23,13 @@
       "experience": "6+ years in IT",
       "security": "Cybersecurity"
     },
+    "terminal": {
+      "location": "location",
+      "study": "studies",
+      "focus": "focus",
+      "experience": "background",
+      "security": "extra"
+    },
     "approach": {
       "kicker": "// approach",
       "title": "How I work",
@@ -50,8 +57,7 @@
     "kicker": "// ls ./projects",
     "viewCode": "Code",
     "liveDemo": "Demo",
-    "soonTitle": "More projects coming",
-    "soonDesc": "I'm building new projects along my roadmap. Check back soon for the next drops."
+    "soon": "more projects on the way"
   },
   "skills": {
     "title": "Tech stack",
@@ -83,6 +89,7 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "whatsapp": "WhatsApp",
+    "whatsappValue": "Direct message",
     "cv": "Download CV"
   },
   "footer": {
